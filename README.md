@@ -29,7 +29,7 @@ Each [release](https://github.com/lydianb79/Harmonizer/releases) has one zip per
 - `Harmonizer-<version>-macOS-arm64.zip` for Apple silicon Macs
 - `Harmonizer-<version>-macOS-x86_64.zip` for Intel Macs
 
-The app is ad-hoc signed and not notarized, so macOS blocks it on first launch. Right-click the app and choose Open, or allow it in System Settings › Privacy & Security.
+From 1.0.4 on, the app is signed with a Developer ID and notarized by Apple, so it opens normally. Versions up to 1.0.3 are not notarized: macOS blocks them on first launch until you allow them in System Settings › Privacy & Security.
 
 ## Requirements
 
@@ -44,7 +44,7 @@ The app is ad-hoc signed and not notarized, so macOS blocks it on first launch. 
 
 This builds `build/Harmonizer.app` and opens it. On first launch macOS asks for microphone access, which is required for any audio input (including an audio interface).
 
-The app is ad-hoc signed, so macOS may ask for microphone permission again after each rebuild.
+Local builds are ad-hoc signed, so macOS may ask for microphone permission again after each rebuild.
 
 To build for a specific architecture, or both release zips:
 
@@ -57,6 +57,8 @@ ARCH=x86_64 ./build.sh
 ```
 
 `ARCH` builds go to `build/<arch>/Harmonizer.app`; `release.sh` writes one zip per architecture into `build/`.
+
+`release.sh` signs with the Developer ID Application certificate in your keychain, then notarizes and staples each app. It needs a `notarytool` keychain profile named `notary` (create it once with `xcrun notarytool store-credentials notary`). Override either with `SIGN_ID` and `NOTARY_PROFILE`.
 
 ## Audio setup and latency
 
